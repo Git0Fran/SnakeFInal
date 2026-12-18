@@ -271,10 +271,10 @@ void Snake2::HandlePlayerInput()
 	if (IsKeyPressed(KEY_SPACE)) isGamePaused = !isGamePaused;
 	if (IsKeyPressed(KEY_V)) showPathInHumanMode = !showPathInHumanMode;
 
-	// Grid resizing
+	// Grid resize
 	if (IsKeyPressed(KEY_ONE)) ChangeGridSize(12, 24);
 	if (IsKeyPressed(KEY_TWO)) ChangeGridSize(16, 32);
-	if (IsKeyPressed(KEY_THREE)) ChangeGridSize(20, 40);
+	if (IsKeyPressed(KEY_THREE)) ChangeGridSize(20, 37);
 
 	// DEbug stuff. Spawns a Ai fruit to show it
 	if (IsKeyPressed(KEY_P) && !isGameOver && !isPowerUpFruitOnGrid) SpawnFruitOnRandomFreeNode(POWER_UP_FRUIT);
@@ -554,13 +554,9 @@ void Snake2::AIChooseNextDirection()
 
 
 //-----------------------------------------------------------------------------------------------------------------
-// DIJKSTRA PATHFINDING
-// Dijkstra: Each node has a fee to enter
-//- keep a list of nodes to look at, and always take the one with the LOWEST total cost so far
-//- for each neighbor: new total cost = my total cost + the neighbor's traversalCost
-//- if that is cheaper than what the neighbor had before, save it and remember where we came from
-//- when the list is empty, every node we can reach knows its cheapest total cost from the head
-//- then we pick the cheapest fruit and walk back through previousNodeInPath to get the path
+// DIJKSTRA PATHFINDING - Disco mmethod, disco mode
+// Dijkstra: Each node has a fee to enter. it figures out what is the cheaest way to get to the fruit, since each square costs rent. hot zones in a diamon cost more
+
 //-----------------------------------------------------------------------------------------------------------------
 void Snake2::FindCheapestPathWithDijkstra(Node* snakeHeadNode)
 {
@@ -767,8 +763,9 @@ void Snake2::DrawGridSnakeAndFruits()
 	// snake changes color based on who is playing
 	for (int partIndex = 0; partIndex < snakeBodyNodes.size(); partIndex++)
 	{
-		Color snakePartColor = GREEN;
-		if (partIndex == 0) snakePartColor = DARKGREEN;
+		// snake color
+		Color snakePartColor = DARKBLUE;
+		if (partIndex == 0) snakePartColor = BLUE;
 
 		if (isAIModeActive)
 		{
@@ -800,7 +797,7 @@ void Snake2::DrawScoreModeAndLegend()
 
 	// MODE DISPLAY: Display the current gameplay mode and a visible countdown showing the remaining duration of the power-up.
 	if (isAIModeActive) DrawText(TextFormat("Mode: AI  %.1f s", secondsLeftOfAIMode), 150, 6, 20, BLUE);
-	else DrawText("Mode: Human", 150, 6, 20, DARKGREEN);
+	else DrawText("Mode: Sleep deprived human", 150, 6, 20, DARKGREEN);
 
 	// the total cost of the route and how many steps it has (to show cheapest is not always shortest)
 	if (cheapestPathToTargetFruit.size() > 0 && (isAIModeActive || showPathInHumanMode)) DrawText(TextFormat("Route cost: %d  Steps: %d", totalCostOfCheapestPath, (int)cheapestPathToTargetFruit.size()), 360, 6, 20, DARKBLUE);

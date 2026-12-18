@@ -7,7 +7,7 @@
 
 
 // FINAL PROJECT
-//	// Normalm moe player cotrolled
+// Normal moe player cotrolled
 // Poer up fruit makes Ai control the noodle boy
 // The hotzones cost 1 ro 5 and Ai uses the Disco methof to find the cheapest path to the next fruit
 

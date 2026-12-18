@@ -30,8 +30,8 @@ struct Node
     int traversalCost = 1; // 1 = normal, 2 to 5 = hotzone means its a hotzone node
     
     // NODE AESTHETICS
-    Color costFillColor = RAYWHITE; // regular node clr
-    Color outlineColor = GRAY;
+    Color costFillColor = BLACK; // regular node clr
+    Color outlineColor = DARKGRAY;
     std::string textShownOnNode = ""; // shows node cost(only on hotzone ones)
 
 
