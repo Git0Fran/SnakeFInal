@@ -17,8 +17,8 @@
 using namespace std;
 
 //-------------------------------------------------------------------------------------------------------------------------
-//MY "GLOBAL" SETTINGS
-const int NODE_SIZE_IN_PIXELS = 30; // node size
+//GLOBAL SETTINGS
+const int NODE_SIZE_IN_PIXELS = 40; // node size
 const int UI_BAR_HEIGHT_IN_PIXELS = 70; // space on top of the window for score, timer and legend
 const int AI_MODE_DURATION_IN_SECONDS = 10;
 const int HIGHEST_TRAVERSAL_COST = 5; // integer costs ranging from 1 to 5
@@ -34,7 +34,7 @@ class Snake2
 public:
 
 	// GRID SIZE--------------------------------------------------------
-	// can change while playing, see after
+	// can change while playing
 	int numberOfRows = 20;
 	int numberOfColumns = 40;
 	//------------------------------------------------------------

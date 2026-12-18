@@ -104,6 +104,11 @@ void Snake2::StartNewGame()
 	for (int partNumber = 0; partNumber < STARTING_SNAKE_LENGTH; partNumber++)
 	{
 		Node* snakePartNode = &gridOfNodes[snakeHeadStartRow][snakeHeadStartColumn - partNumber];
+
+
+	// That lays the snake out in a row, with the head on the right, since it starts moving right.
+
+
 		snakePartNode->isBlockedBySnakeBody = true;// sets that node as rented
 		snakeBodyNodes.push_back(snakePartNode); // first one is the head
 	}
